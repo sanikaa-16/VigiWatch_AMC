@@ -1,26 +1,84 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* VigiWatch brand palette — additive theme tokens (see @theme below for the
+     generated Tailwind utilities). Introduced for the client portal redesign;
+     existing zinc-* based pages (Admin, Technician, and client pages outside
+     this redesign's scope) are untouched and keep working exactly as before,
+     since these are new utility names, not redefinitions.
+
+     Brand colour is Vigilant Red, driven by the Vigilant Technologies logo
+     (black/white/red/gray) — kept deliberately restrained: red is for
+     brand/interactive accents only, never for large surfaces, and never for
+     system-health status (see --color-status-* below, which stay green/
+     amber/red on their own independent meaning). */
+  --color-brand-primary: #e31b23;
+  --color-brand-primary-hover: #b91c1c;
+  --color-brand-primary-light: #fef2f2;
+  --color-brand-primary-subtle: #fff7f7;
+
+  --color-app-surface: #ffffff;
+  --color-app-surface-secondary: #f1f5f9;
+  --color-app-bg: #f8fafc;
+
+  --color-app-text-primary: #0f1115;
+  --color-app-text-secondary: #475569;
+  --color-app-text-muted: #64748b;
+  --color-app-text-tertiary: #94a3b8;
+
+  --color-app-border: #e2e8f0;
+  --color-app-border-subtle: #f1f5f9;
+
+  --color-status-healthy: #16a34a;
+  --color-status-healthy-bg: #f0fdf4;
+  --color-status-warning: #d97706;
+  --color-status-warning-bg: #fffbeb;
+  --color-status-critical: #dc2626;
+  --color-status-critical-bg: #fef2f2;
+  --color-status-unknown: #64748b;
+  --color-status-unknown-bg: #f8fafc;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-brand-primary: var(--color-brand-primary);
+  --color-brand-primary-hover: var(--color-brand-primary-hover);
+  --color-brand-primary-light: var(--color-brand-primary-light);
+  --color-brand-primary-subtle: var(--color-brand-primary-subtle);
+
+  --color-app-surface: var(--color-app-surface);
+  --color-app-surface-secondary: var(--color-app-surface-secondary);
+  --color-app-bg: var(--color-app-bg);
+
+  --color-app-text-primary: var(--color-app-text-primary);
+  --color-app-text-secondary: var(--color-app-text-secondary);
+  --color-app-text-muted: var(--color-app-text-muted);
+  --color-app-text-tertiary: var(--color-app-text-tertiary);
+
+  --color-app-border: var(--color-app-border);
+  --color-app-border-subtle: var(--color-app-border-subtle);
+
+  --color-status-healthy: var(--color-status-healthy);
+  --color-status-healthy-bg: var(--color-status-healthy-bg);
+  --color-status-warning: var(--color-status-warning);
+  --color-status-warning-bg: var(--color-status-warning-bg);
+  --color-status-critical: var(--color-status-critical);
+  --color-status-critical-bg: var(--color-status-critical-bg);
+  --color-status-unknown: var(--color-status-unknown);
+  --color-status-unknown-bg: var(--color-status-unknown-bg);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
 }

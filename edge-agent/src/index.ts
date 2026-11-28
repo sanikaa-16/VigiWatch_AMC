@@ -1,16 +1,23 @@
 /**
- * VigiWatch Edge Agent entry point.
+ * VigiWatch Edge Agent entry point — continuous monitoring mode.
  *
- * This process runs locally inside a customer's network. It is responsible for
- * discovering and talking to CCTV/DVR/NVR hardware via vendor-specific adapters,
- * normalizing health data, and reporting it to the VigiWatch cloud application.
+ * This process runs locally inside a customer's network. It discovers and
+ * talks to CCTV/DVR/NVR hardware via vendor-specific adapters, normalizes
+ * health data through the health engine, and writes results to Supabase.
  *
- * No business logic is implemented yet — this is structure only.
+ * For a single manual health-check cycle, use `npm run check` instead.
  */
+import { loadConfig } from "./config/env.js";
+import { startScheduler } from "./scheduler.js";
+import { logger } from "./utils/logger.js";
 
 function main(): void {
-  // Bootstrap logic (config loading, adapter registration, health reporting loop)
-  // will be implemented in a later step.
+  const config = loadConfig();
+  logger.info("agent.startup", {
+    edgeDeviceId: config.edgeDeviceId,
+    checkIntervalMinutes: config.checkIntervalMinutes,
+  });
+  startScheduler(config.checkIntervalMinutes);
 }
 
 main();
