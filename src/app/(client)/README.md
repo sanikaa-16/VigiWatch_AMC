@@ -1,4 +1,5 @@
 # (client) route group
 
-Placeholder for client-facing dashboard routes (site owners / customers).
-No pages implemented yet — this is structure only.
+Client-facing routes (site owners / customers). `overview/` is a minimal
+post-login placeholder — the real dashboard, plus sites/service/certificates
+UI, is not implemented yet.
